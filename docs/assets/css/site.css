@@ -128,6 +128,7 @@ p { margin: 0; }
   font-size: 0.9375rem; color: var(--mute);
 }
 .notice .mono { color: var(--gale); }
+.addr { color: var(--paper); white-space: nowrap; }
 
 /* ---------- content bands ---------- */
 .band { padding: var(--band) 0; border-top: 1px solid var(--line); background: var(--deep); position: relative; }
@@ -169,16 +170,40 @@ p { margin: 0; }
 .log .note a { color: var(--paper); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
 .log .note a:hover { border-color: var(--gale); }
 
-.mail {
-  display: inline-flex; align-items: center; gap: 14px; margin-top: 36px;
-  font: 600 clamp(1.25rem, 4.4vw, 2.75rem)/1.1 var(--display); letter-spacing: -0.025em; color: var(--paper);
-  border-bottom: 1px solid var(--line-strong); padding-bottom: 12px;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-  word-break: break-word;
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; max-width: 760px; margin-top: 40px; }
+.form .wide { grid-column: 1 / -1; }
+.field label { display: block; font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); margin-bottom: 10px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 13px 15px;
+  background: var(--ink); color: var(--paper);
+  border: 1px solid var(--line-strong); border-radius: 10px;
+  font: 400 1rem/1.5 var(--body);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  -webkit-appearance: none; appearance: none;
 }
-.mail svg { width: 0.7em; height: 0.7em; flex: none; color: var(--gale); transition: transform 0.2s var(--ease); }
-.mail:hover { color: var(--gale); border-color: var(--gale); }
-.mail:hover svg { transform: translate(3px, -3px); }
+.field textarea { resize: vertical; min-height: 140px; }
+.field select {
+  cursor: pointer; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a929d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 15px center; background-size: 12px 8px;
+}
+.field select option { background: var(--ink); color: var(--paper); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(243, 239, 230, 0.4); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gale); background: #151a22; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.consent { font-size: 0.875rem; color: var(--mute); max-width: none; }
+.consent a, .direct a.textbtn, .textbtn { color: var(--paper); border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; transition: color 0.2s, border-color 0.2s; }
+.consent a:hover, .textbtn:hover { color: var(--gale); border-color: var(--gale); }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+button.btn { border: 0; cursor: pointer; }
+button.btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+.form-status { font-size: 0.9375rem; color: var(--paper); }
+.form-status[data-state="ok"]::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gale); margin-right: 10px; vertical-align: middle; }
+.form-status[data-state="error"] { color: #f2b66d; }
+.direct { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 760px !important; font-size: 0.9375rem; color: var(--mute); }
+.direct #address { color: var(--paper); margin: 0 10px 0 4px; white-space: nowrap; -webkit-user-select: all; user-select: all; }
+.textbtn { white-space: nowrap; background: none; border-top: 0; border-left: 0; border-right: 0; font: inherit; cursor: pointer; margin-right: 12px; padding-left: 0; padding-right: 0; }
+.copied { color: var(--gale); }
 
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--line); padding: 36px 0 44px; }
@@ -250,4 +275,5 @@ tbody th { color: var(--paper); font-weight: 600; }
   .log .note { grid-column: 1 / -1; text-align: left; }
   .log .what { order: -1; }
   .hero-cta { gap: 22px; }
+  .form { grid-template-columns: 1fr; }
 }

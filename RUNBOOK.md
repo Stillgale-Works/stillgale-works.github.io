@@ -53,6 +53,14 @@ node tools/og.js                                  (second terminal, needs Playwr
 python build.py --check                           (removes og.html from docs again)
 ```
 
+### F. Contact form
+- The form on the home page (`src/assets/js/contact.js`) posts JSON to a Google Apps Script web app owned by the Stillgale Works Google account (project name "Stillgale Works contact form"). The script mails each message to the studio inbox and stores nothing.
+- Source: `tools/contact-form/Code.gs` (+ `appsscript.json`, scope: send email only). URL: `site.json` > `contact_endpoint`.
+- To change the script: edit it in the Apps Script editor, then Deploy > Manage deployments > edit > New version, so the URL stays the same. Keep `tools/contact-form/` in step with the editor.
+- Test after every change: send one real message from the live form and check that it arrives in the inbox. (From a terminal: POST without `-X POST`, so the redirect is followed as a GET, as browsers do.)
+- Limits: about 20 messages per hour in total; a hidden field and a 3-second timing check stop most spam (both answer "ok" silently).
+- Opening the `/exec` URL in a browser that is signed in to several Google accounts can show "file cannot be opened". That is a Google sign-in quirk, not a fault: the site calls it anonymously.
+
 ## 3. `apps.json` entry
 ```json
 {
@@ -89,7 +97,7 @@ python build.py --check                           (removes og.html from docs aga
 |---|---|---|
 | G1 | No broken links, anchors or placeholders | `python build.py --check` |
 | G2 | No other brand names, no personal name, no production or tooling claims, no leftover metadata | `python build.py --check`, and read every changed sentence yourself |
-| G3 | No third-party requests | `python build.py --check` |
+| G3 | No third-party requests. The only allowed outside request is the contact form's POST to `contact_endpoint` | `python build.py --check` |
 | G4 | Looks right at 1440 px and 390 px wide: no overflow, no clipped text, hero animates, header pill fits | Open `docs/` with `python -m http.server 8765 --directory docs` and screenshot the changed pages at both widths |
 | G5 | Facts are true: each app page matches the app and its Data safety form, and dates are right | Compare with the source facts |
 | G6 | Live check after publishing | Open the changed URLs on the live site. They must return 200 and show the new version |

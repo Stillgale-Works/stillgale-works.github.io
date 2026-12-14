@@ -21,7 +21,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=46cb22dc">
+<link rel="stylesheet" href="/assets/css/site.css?v=eb2d0719">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
       <p class="lede">Stillgale Works is an independent product and media studio. We build apps, games and books, and we create and run original channels and creator brands. Few in number, exact in detail.</p>
       <div class="hero-cta">
         <a class="btn" href="#next">What is coming</a>
-        <a class="link" href="mailto:stillgaleworks@gmail.com">stillgaleworks@gmail.com</a>
+        <a class="link" href="#contact">stillgaleworks@gmail.com</a>
       </div>
     </div>
     <div class="eye" aria-hidden="true">
@@ -55,7 +55,7 @@
     </div>
   </div>
   <div class="wrap">
-    <p class="notice"><span class="mono">00</span>This is a preview. The full Stillgale Works site, with product pages and support, opens soon.</p>
+    <p class="notice"><span class="mono">00</span><span>This page is a preview. The complete Stillgale Works site opens soon at its permanent address, <span class="addr">stillgale-works.com</span>.</span></p>
   </div>
 </section>
 
@@ -104,11 +104,11 @@
     <p class="mono idx">04 / Next</p>
     <div class="body">
       <h2>This page is the preview.</h2>
-      <p class="big">The full site is in the works. Here is where things stand.</p>
+      <p class="big">The full site is in the works and will open at <span class="addr">stillgale-works.com</span>. Here is where things stand.</p>
       <ol class="log mono">
         <li class="done"><span class="st">Live</span><span class="what">Preview page</span><span class="note">You are here</span></li>
         <li class="now"><span class="st">In progress</span><span class="what">First releases</span><span class="note">Apps and editions in production</span></li>
-        <li><span class="st">Soon</span><span class="what">Full site</span><span class="note">Product pages, support, news</span></li>
+        <li><span class="st">Soon</span><span class="what">Full site</span><span class="note">stillgale-works.com</span></li>
       </ol>
     </div>
   </div>
@@ -119,8 +119,30 @@
     <p class="mono idx">05 / Contact</p>
     <div class="body">
       <h2>Say hello.</h2>
-      <p>Questions, support, press or partnerships: one address reaches us.</p>
-      <a class="mail" href="mailto:stillgaleworks@gmail.com">stillgaleworks@gmail.com<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p>Questions, support, press or partnerships: write to us here and we reply by email.</p>
+      <form class="form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbwcurC1NAclXxKdhp4uKZJygcYKnRHI3VltbKQsNFxgKBHe90uJxVOaUvuLBU8lfyTDJA/exec">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+        <div class="field wide"><label for="f-topic">Topic</label>
+          <select id="f-topic" name="topic">
+            <option>General</option>
+            <option>Support</option>
+            <option>Press</option>
+            <option>Partnership</option>
+          </select>
+        </div>
+        <div class="field wide"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" maxlength="5000" required></textarea></div>
+        <div class="trap" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="consent wide">By sending this form you agree that we use these details to answer your message. More in our <a href="/privacy/">Privacy Policy</a>.</p>
+        <div class="form-actions wide">
+          <button class="btn" type="submit">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="direct">Prefer your own mail app? <span id="address">stillgaleworks@gmail.com</span>
+        <button class="textbtn" type="button" data-copy="stillgaleworks@gmail.com">Copy</button>
+        <a class="textbtn" href="mailto:stillgaleworks@gmail.com">Open mail app</a>
+        <span class="copied mono" role="status" aria-live="polite"></span></p>
     </div>
   </div>
 </section>
@@ -136,10 +158,10 @@
       <a href="/apps/">Apps</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-      <a href="mailto:stillgaleworks@gmail.com">Contact</a>
+      <a href="/#contact">Contact</a>
     </nav>
   </div>
 </footer>
-<script src="/assets/js/gale.js?v=46cb22dc" defer></script>
+<script src="/assets/js/gale.js?v=eb2d0719" defer></script><script src="/assets/js/contact.js?v=eb2d0719" defer></script>
 </body>
 </html>
