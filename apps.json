@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "sleepy-stack",
+    "name": "Sleepy Stack",
+    "kind": "Game",
+    "platforms": ["Android"],
+    "status": "draft",
+    "summary": "A one-tap stacking game.",
+    "effective": "14 December 2026",
+    "store_url": "",
+    "collects": [
+      {"data": "Advertising ID, IP address, device type and ad interactions", "purpose": "Showing and measuring ads, preventing fraud", "processor": "Google AdMob", "retention": "Set by the provider"},
+      {"data": "Purchase confirmation (order reference)", "purpose": "Unlocking what you bought", "processor": "Google Play Billing", "retention": "Set by the provider"}
+    ],
+    "third_parties": [
+      {"name": "Google AdMob", "purpose": "Shows ads. Where the law requires it, you are asked for consent before personalised ads are shown.", "policy": "https://policies.google.com/technologies/partner-sites"},
+      {"name": "Google Play", "purpose": "Handles purchases and provides us with anonymous, aggregated install and crash statistics.", "policy": "https://policies.google.com/privacy"}
+    ],
+    "ads": "DRAFT: confirm before release whether the game shows ads, and through which provider.",
+    "purchases": "DRAFT: confirm before release. Purchases are handled entirely by Google Play. We never see or store your payment details.",
+    "deletion": "Progress, scores and settings are stored only on your device and are removed when you uninstall the game. If you believe we hold any data about you, email us and we will delete it within 30 days."
+  }
+]
