@@ -103,7 +103,7 @@ def apps_index(apps: list[dict]) -> tuple[dict, str]:
     meta = {
         "path": "/apps/",
         "title": "Apps · Stillgale Works",
-        "description": "Apps and games by Stillgale Works, with the privacy policy for each one.",
+        "description": "Apps by Stillgale Works, with the privacy policy for each one.",
         "body_class": "doc",
     }
     if apps:
